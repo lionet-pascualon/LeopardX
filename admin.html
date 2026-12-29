@@ -3,60 +3,64 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>LeopardX | Admin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Krovix | Gestión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --navy-deep:   #0A0E1A;
-      --navy-mid:    #111827;
-      --navy-card:   #1A2235;
-      --navy-border: #2A3550;
-      --gold:        #C9A84C;
-      --gold-light:  #E2C97E;
-      --gold-glow:   rgba(201,168,76,0.15);
-      --gold-border: rgba(201,168,76,0.35);
-      --text-bright: #E8ECF4;
-      --text-main:   #C4CEDE;
-      --text-muted:  #6B7A96;
+      --bg:          #0B0709;
+      --bg-mid:      #140B0E;
+      --card:        #1C1013;
+      --border:      #3A1A20;
+      --red:         #C8102E;
+      --red-light:   #E8364F;
+      --red-dark:    #8A0B1F;
+      --red-glow:    rgba(200,16,46,0.18);
+      --red-border:  rgba(200,16,46,0.4);
+      --text-bright: #F5F5F5;
+      --text-main:   #D4D4D8;
+      --text-muted:  #8A8F98;
+      --green:       #22c55e;
+      --yellow:      #f59e0b;
+      --error:       #f87171;
+      --brand-font:  'Russo One', sans-serif;
       --radius-sm:   6px;
       --radius-md:   10px;
       --radius-lg:   16px;
-      --red:         #e03535;
-      --green:       #22c55e;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--navy-deep);
+      background: var(--bg);
       color: var(--text-main);
       font-family: 'DM Sans', sans-serif;
       min-height: 100vh;
     }
 
-    /* ═══ LOGIN SCREEN ═══ */
+    /* ═══ LOGIN ═══ */
     #loginScreen {
       min-height: 100vh;
       display: flex; align-items: center; justify-content: center;
       padding: 1rem;
     }
     .login-box {
-      background: var(--navy-card);
-      border: 1px solid var(--gold-border);
+      background: var(--card);
+      border: 1px solid var(--red-border);
       border-radius: var(--radius-lg);
       padding: 2.5rem 2rem;
       width: 100%; max-width: 380px;
       text-align: center;
     }
     .login-logo {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 2rem; font-weight: 700;
-      color: var(--gold); letter-spacing: 0.1em;
+      font-family: var(--brand-font);
+      font-size: 1.8rem; font-weight: 400;
+      color: var(--text-bright); letter-spacing: 0.06em;
+      text-shadow: 0 0 14px rgba(200,16,46,0.5);
       margin-bottom: 0.25rem;
     }
     .login-badge {
       display: inline-block;
-      background: var(--gold-glow);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
+      background: var(--red-glow); border: 1px solid var(--red-border);
+      color: var(--red-light);
       font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
       padding: 3px 12px; border-radius: 20px;
@@ -64,8 +68,8 @@
     }
     .login-box input {
       width: 100%;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--navy-border);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       font-size: 14px; color: var(--text-bright);
@@ -73,64 +77,62 @@
       outline: none; margin-bottom: 1rem;
       transition: border-color 0.2s;
     }
-    .login-box input:focus { border-color: var(--gold); }
+    .login-box input:focus { border-color: var(--red); }
     .login-error {
-      font-size: 12px; color: #f87171;
+      font-size: 12px; color: var(--error);
       min-height: 16px; margin-bottom: 0.75rem;
     }
-    .btn-gold {
+    .btn-main {
       width: 100%;
-      background: var(--gold); color: var(--navy-deep);
+      background: var(--red); color: var(--text-bright);
       border: none; border-radius: var(--radius-sm);
       padding: 13px; font-size: 14px; font-weight: 700;
       font-family: 'Rajdhani', sans-serif; letter-spacing: 0.05em;
       cursor: pointer; transition: background 0.2s, opacity 0.2s;
     }
-    .btn-gold:hover { background: var(--gold-light); }
-    .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-main:hover { background: var(--red-light); }
+    .btn-main:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* ═══ DASHBOARD ═══ */
     #dashboard { display: none; }
 
     .topbar {
-      background: var(--navy-mid);
-      border-bottom: 1px solid var(--gold-border);
+      background: var(--bg-mid);
+      border-bottom: 1px solid var(--red-border);
       padding: 0 1.5rem; height: 60px;
       display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 10;
     }
     .topbar-logo {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1.4rem; font-weight: 700; color: var(--gold);
-      letter-spacing: 0.1em;
+      font-family: var(--brand-font);
+      font-size: 1.15rem; font-weight: 400; color: var(--text-bright);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 12px rgba(200,16,46,0.5);
     }
     .topbar-logo span {
-      font-size: 12px; color: var(--text-muted);
       font-family: 'DM Sans', sans-serif;
-      font-weight: 400; margin-left: 10px;
+      font-size: 12px; color: var(--text-muted);
+      font-weight: 400; margin-left: 10px; text-shadow: none;
     }
     .topbar-right { display: flex; align-items: center; gap: 12px; }
     .admin-email { font-size: 13px; color: var(--text-muted); }
-    .btn-logout {
-      background: none; border: 1px solid rgba(224,53,53,0.3);
-      color: #f87171; border-radius: var(--radius-sm);
-      padding: 6px 14px; font-size: 13px; cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn-logout:hover { background: rgba(224,53,53,0.1); }
     .btn-volver {
-      background: var(--gold-glow); border: 1px solid var(--gold-border);
-      color: var(--gold); border-radius: var(--radius-sm);
+      background: var(--red-glow); border: 1px solid var(--red-border);
+      color: var(--red-light); border-radius: var(--radius-sm);
       padding: 6px 14px; font-size: 13px; cursor: pointer;
       text-decoration: none; display: flex; align-items: center; gap: 6px;
       transition: background 0.2s;
     }
-    .btn-volver:hover { background: rgba(201,168,76,0.25); }
-
-    .admin-container {
-      max-width: 1000px; margin: 0 auto;
-      padding: 2rem 1.5rem;
+    .btn-volver:hover { background: rgba(200,16,46,0.3); }
+    .btn-logout {
+      background: none; border: 1px solid rgba(224,53,53,0.3);
+      color: var(--error); border-radius: var(--radius-sm);
+      padding: 6px 14px; font-size: 13px; cursor: pointer;
+      transition: background 0.2s;
     }
+    .btn-logout:hover { background: rgba(224,53,53,0.1); }
+
+    .admin-container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
 
     /* ═══ STATS ═══ */
     .stats-row {
@@ -139,32 +141,33 @@
       gap: 1rem; margin-bottom: 2rem;
     }
     .stat-card {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.25rem 1.5rem;
     }
-    .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-value { font-family: 'Rajdhani', sans-serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+    .stat-label {
+      font-size: 12px; color: var(--text-muted); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .stat-value {
+      font-family: var(--brand-font); font-size: 1.8rem; font-weight: 400;
+      color: var(--red-light);
+    }
 
-    /* ═══ FORMULARIO ═══ */
+    /* ═══ TÍTULOS ═══ */
     .section-title {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1.3rem; font-weight: 700;
+      font-family: var(--brand-font);
+      font-size: 1.05rem; font-weight: 400;
       color: var(--text-bright); margin-bottom: 1rem;
+      letter-spacing: 0.04em;
       display: flex; align-items: center; gap: 10px;
     }
+
+    /* ═══ FORMULARIO ═══ */
     .form-card {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem; margin-bottom: 2rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem;
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label {
@@ -173,8 +176,8 @@
     }
     .form-group input,
     .form-group select {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--navy-border);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
       font-size: 14px; color: var(--text-bright);
@@ -183,8 +186,8 @@
       transition: border-color 0.2s;
     }
     .form-group input:focus,
-    .form-group select:focus { border-color: var(--gold); }
-    .form-group select option { background: var(--navy-mid); }
+    .form-group select:focus { border-color: var(--red); }
+    .form-group select option { background: var(--bg-mid); }
 
     .form-check {
       display: flex; align-items: center; gap: 10px;
@@ -192,28 +195,18 @@
       padding: 10px 0;
     }
     .form-check input[type="checkbox"] {
-      width: 18px; height: 18px; cursor: pointer;
-      accent-color: var(--gold);
+      width: 18px; height: 18px; cursor: pointer; accent-color: var(--red);
     }
 
     .img-preview {
       width: 100%; max-height: 160px; object-fit: cover;
       border-radius: var(--radius-md); margin-top: 8px;
-      border: 1px solid var(--navy-border);
-      display: none;
+      border: 1px solid var(--border); display: none;
     }
 
     .form-actions { display: flex; gap: 10px; margin-top: 1.25rem; flex-wrap: wrap; }
-    .btn-submit {
-      background: var(--gold); color: var(--navy-deep);
-      border: none; border-radius: var(--radius-sm);
-      padding: 11px 24px; font-size: 14px; font-weight: 700;
-      font-family: 'Rajdhani', sans-serif; letter-spacing: 0.05em;
-      cursor: pointer; transition: background 0.2s;
-    }
-    .btn-submit:hover { background: var(--gold-light); }
     .btn-cancel {
-      background: none; border: 1px solid var(--navy-border);
+      background: none; border: 1px solid var(--border);
       color: var(--text-muted); border-radius: var(--radius-sm);
       padding: 11px 24px; font-size: 14px; cursor: pointer;
       transition: border-color 0.2s, color 0.2s;
@@ -225,37 +218,31 @@
       border-radius: var(--radius-sm); margin-top: 0.75rem;
       display: none;
     }
-    .form-msg.ok  { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
-    .form-msg.err { background: rgba(224,53,53,0.1);  border: 1px solid rgba(224,53,53,0.3);  color: #f87171; }
+    .form-msg.ok  { background: rgba(34,197,94,0.1);  border: 1px solid rgba(34,197,94,0.3);  color: var(--green); }
+    .form-msg.err { background: rgba(224,53,53,0.1);  border: 1px solid rgba(224,53,53,0.3);  color: var(--error); }
 
-    /* ═══ TABLAS Y MODERACIÓN ═══ */
+    /* ═══ TABLAS ═══ */
     .productos-header {
       display: flex; align-items: center;
       justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;
     }
     .search-admin {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--navy-border);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 8px 14px; font-size: 13px;
       color: var(--text-bright); font-family: 'DM Sans', sans-serif;
       outline: none; width: 220px; transition: border-color 0.2s;
     }
-    .search-admin:focus { border-color: var(--gold); }
+    .search-admin:focus { border-color: var(--red); }
 
     .tabla-wrap {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-bottom: 2rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 2rem;
     }
-    .tabla-productos {
-      width: 100%; border-collapse: collapse;
-    }
+    .tabla-productos { width: 100%; border-collapse: collapse; }
     .tabla-productos thead tr {
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid var(--navy-border);
+      background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border);
     }
     .tabla-productos th {
       padding: 12px 16px; text-align: left;
@@ -272,70 +259,63 @@
 
     .prod-thumb {
       width: 44px; height: 44px; object-fit: cover;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
     }
-    .badge-stock-ok  { color: var(--green); font-weight: 600; }
-    .badge-stock-no  { color: #f87171; font-weight: 600; }
+    .badge-stock-ok { color: var(--green); font-weight: 600; }
+    .badge-stock-no { color: var(--error); font-weight: 600; }
     .badge-nuevo {
-      background: rgba(59,130,246,0.15); color: #93C5FD;
-      border: 1px solid rgba(59,130,246,0.35);
+      background: rgba(255,255,255,0.08); color: var(--text-bright);
+      border: 1px solid rgba(255,255,255,0.25);
       font-size: 10px; padding: 2px 8px; border-radius: 20px;
     }
 
     .btn-editar {
-      background: var(--gold-glow); border: 1px solid var(--gold-border);
-      color: var(--gold); border-radius: var(--radius-sm);
+      background: var(--red-glow); border: 1px solid var(--red-border);
+      color: var(--red-light); border-radius: var(--radius-sm);
       padding: 5px 12px; font-size: 12px; cursor: pointer;
       transition: background 0.2s; margin-right: 6px;
     }
-    .btn-editar:hover { background: rgba(201,168,76,0.25); }
+    .btn-editar:hover { background: rgba(200,16,46,0.3); }
     .btn-borrar {
       background: rgba(224,53,53,0.1); border: 1px solid rgba(224,53,53,0.3);
-      color: #f87171; border-radius: var(--radius-sm);
+      color: var(--error); border-radius: var(--radius-sm);
       padding: 5px 12px; font-size: 12px; cursor: pointer;
       transition: background 0.2s;
     }
     .btn-borrar:hover { background: rgba(224,53,53,0.2); }
 
-    .tabla-empty {
-      text-align: center; padding: 2.5rem;
-      color: var(--text-muted); font-size: 14px;
-    }
-    .loading-row td {
-      text-align: center; padding: 2rem;
-      color: var(--text-muted); font-size: 14px;
-    }
+    .tabla-empty { text-align: center; padding: 2.5rem; color: var(--text-muted); font-size: 14px; }
+    .loading-row td { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 14px; }
 
-    /* ESTILOS MODERACIÓN Y VENDEDORES */
+    /* ═══ MODERACIÓN ═══ */
     .tab-btn-mod {
-      background: transparent; border: 1px solid var(--navy-border);
+      background: transparent; border: 1px solid var(--border);
       color: var(--text-muted); padding: 7px 18px;
       cursor: pointer; border-radius: 50px;
       font-family: 'DM Sans', sans-serif; font-size: 13px;
       transition: all 0.2s;
     }
-    .tab-btn-mod:hover  { color: var(--gold); border-color: var(--gold-border); }
-    .tab-btn-mod.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); font-weight: 600; }
+    .tab-btn-mod:hover  { color: var(--red-light); border-color: var(--red-border); }
+    .tab-btn-mod.active { background: var(--red); color: var(--text-bright); border-color: var(--red); font-weight: 600; }
 
     .mod-grid { display: grid; gap: 1rem; }
     .mod-card {
-      background: var(--navy-card); border: 1px solid var(--navy-border);
+      background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 1rem;
       display: flex; gap: 1rem; align-items: flex-start;
     }
-    .mod-card.pendiente { border-left: 3px solid #f59e0b; }
+    .mod-card.pendiente { border-left: 3px solid var(--yellow); }
     .mod-card.aprobado  { border-left: 3px solid var(--green); }
     .mod-card.rechazado { border-left: 3px solid var(--red); }
     .mod-thumb {
       width: 80px; height: 80px; object-fit: cover;
-      border-radius: var(--radius-sm); border: 1px solid var(--navy-border); flex-shrink: 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); flex-shrink: 0;
     }
     .mod-info { flex: 1; min-width: 0; }
     .mod-nombre { font-weight: 700; color: var(--text-bright); font-size: 15px; margin-bottom: 4px; }
     .mod-meta   { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; line-height: 1.7; }
-    .mod-desc   { font-size: 13px; color: var(--text-main); margin-bottom: 8px; }
-    .mod-precio { color: var(--gold); font-weight: 700; font-size: 14px; }
+    .mod-desc   { font-size: 13px; color: var(--text-main); margin-bottom: 8px; white-space: pre-wrap; }
+    .mod-precio { color: var(--red-light); font-weight: 700; font-size: 14px; }
     .mod-vendedor { font-size: 12px; color: var(--text-muted); }
     .mod-actions { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
     .btn-aprobar {
@@ -347,7 +327,7 @@
     .btn-aprobar:hover { background: rgba(34,197,94,0.28); }
     .btn-rechazar {
       background: rgba(224,53,53,0.1); border: 1px solid rgba(224,53,53,0.3);
-      color: #f87171; border-radius: var(--radius-sm);
+      color: var(--error); border-radius: var(--radius-sm);
       padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
       transition: background 0.2s; white-space: nowrap;
     }
@@ -356,11 +336,45 @@
       display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px;
       border-radius: 20px; margin-bottom: 4px;
     }
-    .badge-vend.pendiente { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
-    .badge-vend.aprobado  { background: rgba(34,197,94,0.15);  color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
-    .badge-vend.rechazado { background: rgba(224,53,53,0.15);  color: #f87171; border: 1px solid rgba(224,53,53,0.3); }
+    .badge-vend.pendiente { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid rgba(245,158,11,0.3); }
+    .badge-vend.aprobado  { background: rgba(34,197,94,0.15);  color: var(--green);  border: 1px solid rgba(34,197,94,0.3); }
+    .badge-vend.rechazado { background: rgba(224,53,53,0.15);  color: var(--error);  border: 1px solid rgba(224,53,53,0.3); }
 
-    /* ═══ RESPONSIVE ═══ */
+    /* ═══ MODAL RECHAZO ═══ */
+    #modalRechazo {
+      display: none; position: fixed; inset: 0; z-index: 600;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .rechazo-box {
+      background: var(--card); border: 1px solid var(--red-border);
+      border-radius: var(--radius-lg); padding: 2rem; width: 100%; max-width: 420px;
+    }
+    .rechazo-box h3 {
+      font-family: var(--brand-font); font-weight: 400;
+      color: var(--text-bright); margin-bottom: 1rem; font-size: 1.1rem;
+    }
+    .rechazo-box select,
+    .rechazo-box input {
+      width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px;
+      color: var(--text-bright); font-family: 'DM Sans', sans-serif;
+      outline: none; margin-bottom: 0.75rem;
+    }
+    .rechazo-box select option { background: var(--bg-mid); }
+    .rechazo-acciones { display: flex; gap: 10px; margin-top: 0.5rem; }
+    .btn-confirmar-rechazo {
+      background: var(--red); color: var(--text-bright); border: none;
+      border-radius: var(--radius-sm); padding: 10px 20px; font-size: 14px;
+      font-weight: 700; cursor: pointer; flex: 1;
+    }
+    .btn-confirmar-rechazo:hover { background: var(--red-light); }
+    .btn-cancelar-rechazo {
+      background: none; border: 1px solid var(--border); color: var(--text-muted);
+      border-radius: var(--radius-sm); padding: 10px 20px; font-size: 14px;
+      cursor: pointer; flex: 1;
+    }
+
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .form-group.full { grid-column: 1; }
@@ -375,24 +389,22 @@
 </head>
 <body>
 
-  <!-- ═══ PANTALLA DE LOGIN ═══ -->
+  <!-- ═══ LOGIN ═══ -->
   <div id="loginScreen">
     <div class="login-box">
-      <div class="login-logo">LeopardX</div>
-      <span class="login-badge">Panel Admin</span>
-      <input type="email"    id="adminEmail"    placeholder="Email de administrador">
+      <div class="login-logo">Krovix</div>
+      <span class="login-badge">Gestión</span>
+      <input type="email"    id="adminEmail"    placeholder="Email">
       <input type="password" id="adminPassword" placeholder="Contraseña">
       <div class="login-error" id="loginError"></div>
-      <button class="btn-gold" id="btnLogin">Ingresar</button>
+      <button class="btn-main" id="btnLogin">Ingresar</button>
     </div>
   </div>
 
   <!-- ═══ DASHBOARD ═══ -->
   <div id="dashboard">
     <div class="topbar">
-      <div class="topbar-logo">
-        LeopardX <span>Panel de Administración</span>
-      </div>
+      <div class="topbar-logo">Krovix <span>Panel de Administración</span></div>
       <div class="topbar-right">
         <span class="admin-email" id="adminEmailDisplay"></span>
         <a href="index.html" class="btn-volver">← Ver tienda</a>
@@ -404,25 +416,13 @@
 
       <!-- Stats -->
       <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-label">Total productos</div>
-          <div class="stat-value" id="statTotal">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Con stock</div>
-          <div class="stat-value" id="statConStock">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Sin stock</div>
-          <div class="stat-value" id="statSinStock">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Nuevos</div>
-          <div class="stat-value" id="statNuevos">—</div>
-        </div>
+        <div class="stat-card"><div class="stat-label">Total productos</div><div class="stat-value" id="statTotal">—</div></div>
+        <div class="stat-card"><div class="stat-label">Con stock</div><div class="stat-value" id="statConStock">—</div></div>
+        <div class="stat-card"><div class="stat-label">Sin stock</div><div class="stat-value" id="statSinStock">—</div></div>
+        <div class="stat-card"><div class="stat-label">Nuevos</div><div class="stat-value" id="statNuevos">—</div></div>
       </div>
 
-      <!-- Formulario agregar / editar -->
+      <!-- Formulario -->
       <div class="section-title" id="formTitle">➕ Agregar producto</div>
       <div class="form-card">
         <div class="form-grid">
@@ -445,24 +445,20 @@
               <option value="Gaming">Gaming</option>
               <option value="Hogar">Hogar</option>
               <option value="Juguetes">Juguetes</option>
-               <option value="accesorios">accesorios</option>
             </select>
           </div>
           <div class="form-group">
             <label>Stock *</label>
             <input type="number" id="fStock" placeholder="Ej: 10" min="0">
           </div>
-          
-          <!-- ➕ NUEVO CAMPO DE COLORES -->
           <div class="form-group full">
             <label>Colores disponibles (separados por coma)</label>
-            <input type="text" id="fColores" placeholder="Ej: Negro, Blanco, Azul (Dejar vacío si es color único)">
+            <input type="text" id="fColores" placeholder="Ej: Negro, Blanco, Azul (dejar vacío si es color único)">
           </div>
-
           <div class="form-group full">
             <label>URL de imagen *</label>
             <input type="url" id="fImg" placeholder="https://firebasestorage.googleapis.com/...">
-            <img id="imgPreview" class="img-preview" alt="Preview">
+            <img id="imgPreview" class="img-preview" alt="Vista previa">
           </div>
         </div>
         <label class="form-check">
@@ -470,13 +466,13 @@
           Marcar como NUEVO
         </label>
         <div class="form-actions">
-          <button class="btn-submit" id="btnGuardar">Guardar producto</button>
+          <button class="btn-main" id="btnGuardar" style="width:auto;padding:11px 24px">Guardar producto</button>
           <button class="btn-cancel" id="btnCancelar" style="display:none">Cancelar edición</button>
         </div>
         <div class="form-msg" id="formMsg"></div>
       </div>
 
-      <!-- Lista de productos de la tienda -->
+      <!-- Productos en tienda -->
       <div class="productos-header">
         <div class="section-title" style="margin:0">📦 Productos en tienda</div>
         <input type="text" class="search-admin" id="searchAdmin" placeholder="Buscar producto...">
@@ -485,12 +481,7 @@
         <table class="tabla-productos">
           <thead>
             <tr>
-              <th>Imagen</th>
-              <th>Nombre</th>
-              <th>Categoría</th>
-              <th>Precio</th>
-              <th>Stock</th>
-              <th>Acciones</th>
+              <th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th>
             </tr>
           </thead>
           <tbody id="tablaBody">
@@ -499,23 +490,15 @@
         </table>
       </div>
 
-      <!-- SECCIÓN MODERACIÓN — VENDEDORES -->
+      <!-- Vendedores -->
       <div style="margin-top: 3rem;">
-
-        <!-- Cuentas de vendedores -->
         <div class="productos-header" style="margin-top:0">
-          <div class="section-title" style="margin:0">👥 Cuentas de Vendedores</div>
+          <div class="section-title" style="margin:0">👥 Cuentas de vendedores</div>
         </div>
         <div class="tabla-wrap">
           <table class="tabla-productos">
             <thead>
-              <tr>
-                <th>Nombre</th>
-                <th>Email</th>
-                <th>Fecha registro</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
+              <tr><th>Nombre</th><th>Email</th><th>Fecha registro</th><th>Estado</th><th>Acciones</th></tr>
             </thead>
             <tbody id="tablaVendedores">
               <tr class="loading-row"><td colspan="5">Cargando vendedores...</td></tr>
@@ -523,37 +506,26 @@
           </table>
         </div>
 
-        <!-- Productos pendientes de aprobación -->
+        <!-- Moderación -->
         <div class="productos-header" style="margin-top:2rem;">
           <div class="section-title" style="margin:0">🔍 Productos para moderar</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="tab-btn-mod active" onclick="filtrarMod('pendiente', this)">Pendientes</button>
-            <button class="tab-btn-mod" onclick="filtrarMod('aprobado', this)">Aprobados</button>
-            <button class="tab-btn-mod" onclick="filtrarMod('rechazado', this)">Rechazados</button>
+            <button class="tab-btn-mod active" data-estado="pendiente" onclick="filtrarMod('pendiente', this)">Pendientes</button>
+            <button class="tab-btn-mod" data-estado="aprobado" onclick="filtrarMod('aprobado', this)">Aprobados</button>
+            <button class="tab-btn-mod" data-estado="rechazado" onclick="filtrarMod('rechazado', this)">Rechazados</button>
           </div>
         </div>
         <div id="modGrid" class="mod-grid"></div>
-
       </div>
 
     </div>
   </div>
 
-  <!-- Modal para rechazar con motivo -->
-  <div id="modalRechazo" style="
-    display:none; position:fixed; inset:0; z-index:600;
-    background:rgba(0,0,0,0.85); backdrop-filter:blur(4px);
-    align-items:center; justify-content:center; padding:1rem;">
-    <div style="
-      background:var(--navy-card); border:1px solid var(--gold-border);
-      border-radius:var(--radius-lg); padding:2rem; width:100%; max-width:420px;">
-      <h3 style="font-family:'Rajdhani',sans-serif; color:var(--text-bright); margin-bottom:1rem;">
-        ¿Por qué rechazás este producto?
-      </h3>
-      <select id="motivoSelect" style="
-        width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--navy-border);
-        border-radius:var(--radius-sm); padding:10px 14px; font-size:14px;
-        color:var(--text-bright); font-family:'DM Sans',sans-serif; outline:none; margin-bottom:0.75rem;">
+  <!-- Modal rechazo -->
+  <div id="modalRechazo">
+    <div class="rechazo-box">
+      <h3>¿Por qué rechazás este producto?</h3>
+      <select id="motivoSelect">
         <option value="">— Seleccioná un motivo —</option>
         <option value="Contenido inapropiado para todo público.">Contenido inapropiado</option>
         <option value="Las imágenes no corresponden al producto.">Imágenes incorrectas</option>
@@ -562,35 +534,21 @@
         <option value="Descripción insuficiente o engañosa.">Descripción insuficiente</option>
         <option value="otro">Otro (escribir abajo)</option>
       </select>
-      <input type="text" id="motivoCustom" placeholder="Escribí el motivo..." style="
-        display:none; width:100%; background:rgba(255,255,255,0.05);
-        border:1px solid var(--navy-border); border-radius:var(--radius-sm);
-        padding:10px 14px; font-size:14px; color:var(--text-bright);
-        font-family:'DM Sans',sans-serif; outline:none; margin-bottom:0.75rem;">
-      <div style="display:flex; gap:10px; margin-top:0.5rem;">
-        <button id="btnConfirmarRechazo" style="
-          background:var(--red); color:#fff; border:none; border-radius:var(--radius-sm);
-          padding:10px 20px; font-size:14px; font-weight:700; cursor:pointer; flex:1;">
-          Confirmar rechazo
-        </button>
-        <button onclick="cerrarModalRechazo()" style="
-          background:none; border:1px solid var(--navy-border); color:var(--text-muted);
-          border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; cursor:pointer; flex:1;">
-          Cancelar
-        </button>
+      <input type="text" id="motivoCustom" placeholder="Escribí el motivo..." style="display:none">
+      <div class="rechazo-acciones">
+        <button class="btn-confirmar-rechazo" id="btnConfirmarRechazo">Confirmar rechazo</button>
+        <button class="btn-cancelar-rechazo" onclick="cerrarModalRechazo()">Cancelar</button>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT PRINCIPAL UNIFICADO -->
   <script type="module">
-    import { initializeApp }    from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
       from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc }
+    import { getFirestore, collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc, doc }
       from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // ── Config Firebase ──
     const firebaseConfig = {
       apiKey: "AIzaSyDA4oxTvYgrv7NKdhreFq_0eJFQ8EKlCUA",
       authDomain: "leopardx.firebaseapp.com",
@@ -600,37 +558,54 @@
       appId: "1:20322051861:web:3764871bfc4b7f30b96b1c"
     };
 
-    // ── EMAILS de administrador ──
-    const ADMIN_EMAILS = ["miltonpascualon@gmail.com", "cantaruttijean600@gmail.com"];
-
     const app  = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db   = getFirestore(app);
 
-    let productos = [];                   // Cache local productos tienda
-    let editandoId = null;                // ID producto en edición
-    let todosLosProductosVendedores = []; // Cache productos moderación
-    let productoParaRechazar = null;      // ID producto a rechazar
+    let productos = [];
+    let editandoId = null;
+    let todosLosProductosVendedores = [];
+    let productoParaRechazar = null;
 
-    // ── AUTH ──
-    onAuthStateChanged(auth, user => {
-      if (user && ADMIN_EMAILS.includes(user.email)) {
-        document.getElementById('loginScreen').style.display  = 'none';
-        document.getElementById('dashboard').style.display    = 'block';
+    // Escapa texto que viene de usuarios (evita XSS en el panel)
+    function esc(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // ── AUTH: la autoridad es la colección "admins" (la misma que usan las reglas) ──
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        mostrarLogin();
+        return;
+      }
+      let esAdmin = false;
+      try {
+        const snap = await getDoc(doc(db, "admins", user.uid));
+        esAdmin = snap.exists();
+      } catch (e) {
+        esAdmin = false;
+      }
+
+      if (esAdmin) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboard').style.display   = 'block';
         document.getElementById('adminEmailDisplay').textContent = user.email;
-        
-        // Carga inicial completa al autenticar admin
         cargarProductos();
         cargarVendedores();
         cargarProductosVendedores('pendiente');
-      } else if (user) {
-        signOut(auth);
-        mostrarError('loginError', 'No tenés permisos de administrador.');
       } else {
-        document.getElementById('loginScreen').style.display  = 'flex';
-        document.getElementById('dashboard').style.display    = 'none';
+        await signOut(auth);
+        mostrarLogin();
+        document.getElementById('loginError').textContent = 'Esta cuenta no tiene permisos de administrador.';
       }
     });
+
+    function mostrarLogin() {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('dashboard').style.display   = 'none';
+    }
 
     document.getElementById('btnLogin').addEventListener('click', async () => {
       const email    = document.getElementById('adminEmail').value.trim();
@@ -649,7 +624,7 @@
 
     document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
 
-    // ── PREVIEW IMAGEN ──
+    // ── VISTA PREVIA IMAGEN ──
     document.getElementById('fImg').addEventListener('input', function () {
       const preview = document.getElementById('imgPreview');
       if (this.value.startsWith('http')) {
@@ -661,7 +636,7 @@
       }
     });
 
-    // ── CARGAR Y GESTIONAR PRODUCTOS DE TIENDA ──
+    // ── PRODUCTOS DE TIENDA ──
     async function cargarProductos() {
       const tbody = document.getElementById('tablaBody');
       tbody.innerHTML = '<tr class="loading-row"><td colspan="6">Cargando...</td></tr>';
@@ -672,7 +647,7 @@
         renderTabla(productos);
         actualizarStats(productos);
       } catch (e) {
-        tbody.innerHTML = `<tr class="loading-row"><td colspan="6" style="color:#f87171">Error al cargar: ${e.message}</td></tr>`;
+        tbody.innerHTML = `<tr class="loading-row"><td colspan="6" style="color:var(--error)">Error al cargar: ${esc(e.message)}</td></tr>`;
       }
     }
 
@@ -684,19 +659,19 @@
       }
       tbody.innerHTML = lista.map(p => `
         <tr>
-          <td><img class="prod-thumb" src="${p.img || ''}" alt="${p.nombre || ''}" onerror="this.style.opacity=0.3"></td>
+          <td><img class="prod-thumb" src="${esc(p.img)}" alt="${esc(p.nombre)}" onerror="this.style.opacity=0.3"></td>
           <td>
-            <strong style="color:var(--text-bright)">${p.nombre || '—'}</strong>
+            <strong style="color:var(--text-bright)">${esc(p.nombre) || '—'}</strong>
             ${p.nuevo ? '<br><span class="badge-nuevo">NUEVO</span>' : ''}
           </td>
-          <td>${p.categoria || '—'}</td>
-          <td style="color:var(--gold);font-weight:700">$${Number(p.precio || 0).toLocaleString('es-AR')}</td>
+          <td>${esc(p.categoria) || '—'}</td>
+          <td style="color:var(--red-light);font-weight:700">$${Number(p.precio || 0).toLocaleString('es-AR')}</td>
           <td class="${p.stock > 0 ? 'badge-stock-ok' : 'badge-stock-no'}">
-            ${p.stock > 0 ? p.stock + ' uds.' : 'Sin stock'}
+            ${p.stock > 0 ? esc(p.stock) + ' uds.' : 'Sin stock'}
           </td>
           <td>
-            <button class="btn-editar" onclick="editarProducto('${p.id}')">Editar</button>
-            <button class="btn-borrar" onclick="borrarProducto('${p.id}')">Borrar</button>
+            <button class="btn-editar" onclick="editarProducto('${esc(p.id)}')">Editar</button>
+            <button class="btn-borrar" onclick="borrarProducto('${esc(p.id)}')">Borrar</button>
           </td>
         </tr>
       `).join('');
@@ -705,32 +680,31 @@
     function actualizarStats(lista) {
       document.getElementById('statTotal').textContent    = lista.length;
       document.getElementById('statConStock').textContent = lista.filter(p => p.stock > 0).length;
-      document.getElementById('statSinStock').textContent = lista.filter(p => p.stock === 0).length;
+      document.getElementById('statSinStock').textContent = lista.filter(p => !(p.stock > 0)).length;
       document.getElementById('statNuevos').textContent   = lista.filter(p => p.nuevo).length;
     }
 
-    // ── GUARDAR / EDITAR PRODUCTO ──
+    // ── GUARDAR / EDITAR ──
     document.getElementById('btnGuardar').addEventListener('click', async () => {
-      const nombre    = document.getElementById('fNombre').value.trim();
-      const precio    = Number(document.getElementById('fPrecio').value);
-      const categoria = document.getElementById('fCategoria').value;
-      const stock     = Number(document.getElementById('fStock').value);
-      const img       = document.getElementById('fImg').value.trim();
-      const nuevo     = document.getElementById('fNuevo').checked;
-      const coloresTxt= document.getElementById('fColores').value.trim();
-      const msgEl     = document.getElementById('formMsg');
+      const nombre     = document.getElementById('fNombre').value.trim();
+      const precio     = Number(document.getElementById('fPrecio').value);
+      const categoria  = document.getElementById('fCategoria').value;
+      const stockRaw   = document.getElementById('fStock').value;
+      const img        = document.getElementById('fImg').value.trim();
+      const nuevo      = document.getElementById('fNuevo').checked;
+      const coloresTxt = document.getElementById('fColores').value.trim();
+      const msgEl      = document.getElementById('formMsg');
 
-      if (!nombre || !precio || !categoria || stock === '' || !img) {
+      if (!nombre || !precio || !categoria || stockRaw === '' || !img) {
         mostrarMsg(msgEl, 'Completá todos los campos obligatorios.', 'err');
         return;
       }
 
-      // Procesa los colores en un Array limpio
-      const coloresArray = coloresTxt 
+      const colores = coloresTxt
         ? coloresTxt.split(',').map(c => c.trim()).filter(c => c.length > 0)
         : [];
 
-      const datos = { nombre, precio, categoria, stock, img, nuevo, colores: coloresArray };
+      const datos = { nombre, precio, categoria, stock: Number(stockRaw), img, nuevo, colores };
       const btn   = document.getElementById('btnGuardar');
       btn.disabled = true; btn.textContent = 'Guardando...';
 
@@ -752,23 +726,23 @@
       }
     });
 
-    window.editarProducto = function(id) {
+    window.editarProducto = function (id) {
       const p = productos.find(x => x.id === id);
       if (!p) return;
       editandoId = id;
-      document.getElementById('fNombre').value          = p.nombre;
-      document.getElementById('fPrecio').value          = p.precio;
-      document.getElementById('fCategoria').value       = p.categoria || '';
-      document.getElementById('fStock').value           = p.stock;
-      document.getElementById('fImg').value             = p.img;
-      document.getElementById('fColores').value         = p.colores ? p.colores.join(', ') : '';
-      document.getElementById('fNuevo').checked         = p.nuevo || false;
-      document.getElementById('formTitle').textContent  = '✏️ Editando: ' + p.nombre;
+      document.getElementById('fNombre').value         = p.nombre || '';
+      document.getElementById('fPrecio').value         = p.precio ?? '';
+      document.getElementById('fCategoria').value      = p.categoria || '';
+      document.getElementById('fStock').value          = p.stock ?? '';
+      document.getElementById('fImg').value            = p.img || '';
+      document.getElementById('fColores').value        = Array.isArray(p.colores) ? p.colores.join(', ') : '';
+      document.getElementById('fNuevo').checked        = !!p.nuevo;
+      document.getElementById('formTitle').textContent = '✏️ Editando: ' + (p.nombre || '');
       document.getElementById('btnGuardar').textContent = 'Actualizar producto';
       document.getElementById('btnCancelar').style.display = 'inline-block';
 
       const preview = document.getElementById('imgPreview');
-      preview.src = p.img; preview.style.display = 'block';
+      if (p.img) { preview.src = p.img; preview.style.display = 'block'; }
 
       document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('formMsg').style.display = 'none';
@@ -778,13 +752,10 @@
 
     function resetForm() {
       editandoId = null;
-      document.getElementById('fNombre').value          = '';
-      document.getElementById('fPrecio').value          = '';
-      document.getElementById('fCategoria').value       = '';
-      document.getElementById('fStock').value           = '';
-      document.getElementById('fImg').value             = '';
-      document.getElementById('fColores').value         = '';
-      document.getElementById('fNuevo').checked         = false;
+      ['fNombre','fPrecio','fCategoria','fStock','fImg','fColores'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('fNuevo').checked = false;
       document.getElementById('imgPreview').style.display = 'none';
       document.getElementById('formTitle').textContent  = '➕ Agregar producto';
       document.getElementById('btnGuardar').textContent = 'Guardar producto';
@@ -792,7 +763,7 @@
       document.getElementById('formMsg').style.display  = 'none';
     }
 
-    window.borrarProducto = async function(id) {
+    window.borrarProducto = async function (id) {
       const p = productos.find(x => x.id === id);
       const nombre = p ? p.nombre : 'este producto';
       if (!confirm(`¿Seguro que querés borrar "${nombre}"? Esta acción no se puede deshacer.`)) return;
@@ -804,17 +775,18 @@
       }
     };
 
-    // ── BUSCADOR TIENDA ──
     document.getElementById('searchAdmin').addEventListener('input', function () {
       const texto = this.value.toLowerCase();
-      const filtrados = productos.filter(p =>
+      renderTabla(productos.filter(p =>
         (p.nombre || '').toLowerCase().includes(texto) ||
         (p.categoria || '').toLowerCase().includes(texto)
-      );
-      renderTabla(filtrados);
+      ));
     });
 
-    // ── GESTIÓN DE VENDEDORES ──
+    // ── VENDEDORES ──
+    const ESTADO_TEXTO = { pendiente: '⏳ Pendiente', aprobado: '✅ Aprobado', rechazado: '❌ Rechazado' };
+    const ESTADO_COLOR = { pendiente: '#f59e0b', aprobado: '#22c55e', rechazado: '#f87171' };
+
     async function cargarVendedores() {
       const tbody = document.getElementById('tablaVendedores');
       tbody.innerHTML = '<tr class="loading-row"><td colspan="5">Cargando vendedores...</td></tr>';
@@ -825,38 +797,32 @@
           return;
         }
         tbody.innerHTML = snap.docs.map(d => {
-          const v   = d.data();
-          const est = { pendiente: '⏳ Pendiente', aprobado: '✅ Aprobado', rechazado: '❌ Rechazado' };
-          const clr = { pendiente: '#f59e0b', aprobado: '#22c55e', rechazado: '#f87171' };
+          const v = d.data();
           const fecha = v.fechaRegistro ? new Date(v.fechaRegistro).toLocaleDateString('es-AR') : '—';
           return `
             <tr>
-              <td style="color:var(--text-bright);font-weight:600">${v.nombre || '—'}</td>
-              <td>${v.email || '—'}</td>
+              <td style="color:var(--text-bright);font-weight:600">${esc(v.nombre) || '—'}</td>
+              <td>${esc(v.email) || '—'}</td>
               <td>${fecha}</td>
-              <td style="color:${clr[v.estado] || '#fff'};font-weight:600">${est[v.estado] || v.estado || '—'}</td>
+              <td style="color:${ESTADO_COLOR[v.estado] || '#fff'};font-weight:600">${ESTADO_TEXTO[v.estado] || esc(v.estado) || '—'}</td>
               <td>
-                ${v.estado !== 'aprobado'
-                  ? `<button class="btn-editar" onclick="aprobarVendedor('${d.id}')">Aprobar</button>`
-                  : ''}
-                ${v.estado !== 'rechazado'
-                  ? `<button class="btn-borrar" onclick="rechazarVendedor('${d.id}')">Rechazar</button>`
-                  : ''}
+                ${v.estado !== 'aprobado'  ? `<button class="btn-editar" onclick="aprobarVendedor('${esc(d.id)}')">Aprobar</button>` : ''}
+                ${v.estado !== 'rechazado' ? `<button class="btn-borrar" onclick="rechazarVendedor('${esc(d.id)}')">Rechazar</button>` : ''}
               </td>
             </tr>`;
         }).join('');
       } catch (e) {
         console.error("Error al cargar vendedores:", e);
-        tbody.innerHTML = '<tr><td colspan="5" class="tabla-empty" style="color:#f87171">Error al cargar vendedores.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="tabla-empty" style="color:var(--error)">Error al cargar vendedores.</td></tr>';
       }
     }
 
-    window.aprobarVendedor = async function(uid) {
-      await updateDoc(doc(db, "vendedores", uid), { estado: 'aprobado' });
+    window.aprobarVendedor = async function (uid) {
+      await updateDoc(doc(db, "vendedores", uid), { estado: 'aprobado', motivoRechazo: '' });
       cargarVendedores();
     };
 
-    window.rechazarVendedor = async function(uid) {
+    window.rechazarVendedor = async function (uid) {
       if (!confirm('¿Rechazás este vendedor?')) return;
       await updateDoc(doc(db, "vendedores", uid), { estado: 'rechazado', motivoRechazo: 'Cuenta rechazada por el administrador.' });
       cargarVendedores();
@@ -872,60 +838,65 @@
         renderMod(filtro);
       } catch (e) {
         console.error("Error al cargar productos a moderar:", e);
-        grid.innerHTML = '<p style="color:#f87171;padding:1rem;text-align:center">Error al cargar productos.</p>';
+        grid.innerHTML = '<p style="color:var(--error);padding:1rem;text-align:center">Error al cargar productos.</p>';
       }
+    }
+
+    function filtroActual() {
+      return document.querySelector('.tab-btn-mod.active')?.dataset.estado || 'pendiente';
     }
 
     function renderMod(filtro) {
       const grid = document.getElementById('modGrid');
       const filtrados = todosLosProductosVendedores.filter(p => p.estado === filtro);
       if (filtrados.length === 0) {
-        grid.innerHTML = `<p style="color:var(--text-muted);padding:1.5rem;text-align:center">No hay productos ${filtro === 'pendiente' ? 'pendientes' : filtro === 'aprobado' ? 'aprobados' : 'rechazados'}.</p>`;
+        const texto = { pendiente: 'pendientes', aprobado: 'aprobados', rechazado: 'rechazados' }[filtro];
+        grid.innerHTML = `<p style="color:var(--text-muted);padding:1.5rem;text-align:center">No hay productos ${texto}.</p>`;
         return;
       }
       grid.innerHTML = filtrados.map(p => {
         const fecha = p.fechaEnvio ? new Date(p.fechaEnvio).toLocaleDateString('es-AR') : '—';
         return `
-          <div class="mod-card ${p.estado}">
-            <img class="mod-thumb" src="${p.img || ''}" alt="${p.nombre || ''}" onerror="this.style.opacity=0.3">
+          <div class="mod-card ${esc(p.estado)}">
+            <img class="mod-thumb" src="${esc(p.img)}" alt="${esc(p.nombre)}" onerror="this.style.opacity=0.3">
             <div class="mod-info">
-              <div class="mod-nombre">${p.nombre || 'Sin nombre'}</div>
-              <span class="badge-vend ${p.estado}">${p.estado === 'pendiente' ? '⏳ Pendiente' : p.estado === 'aprobado' ? '✅ Aprobado' : '❌ Rechazado'}</span>
+              <div class="mod-nombre">${esc(p.nombre) || 'Sin nombre'}</div>
+              <span class="badge-vend ${esc(p.estado)}">${ESTADO_TEXTO[p.estado] || esc(p.estado)}</span>
               <div class="mod-meta">
-                Categoría: ${p.categoria || '—'} · Stock: ${p.stock ?? '—'} · Enviado: ${fecha}
+                Categoría: ${esc(p.categoria) || '—'} · Stock: ${esc(p.stock) ?? '—'} · Enviado: ${fecha}
               </div>
-              <div class="mod-desc">${p.desc || ''}</div>
+              <div class="mod-desc">${esc(p.desc)}</div>
               <div class="mod-precio">$${Number(p.precio || 0).toLocaleString('es-AR')}</div>
-              <div class="mod-vendedor">Vendedor: ${p.vendedorNombre || '—'} (${p.vendedorEmail || '—'}) · WA: ${p.whatsapp || '—'}</div>
-              ${p.estado === 'rechazado' && p.motivoRechazo ? `<div style="font-size:12px;color:#f87171;margin-top:4px">Motivo: ${p.motivoRechazo}</div>` : ''}
+              <div class="mod-vendedor">Vendedor: ${esc(p.vendedorNombre) || '—'} (${esc(p.vendedorEmail) || '—'}) · WA: ${esc(p.whatsapp) || '—'}</div>
+              ${p.estado === 'rechazado' && p.motivoRechazo
+                ? `<div style="font-size:12px;color:var(--error);margin-top:4px">Motivo: ${esc(p.motivoRechazo)}</div>` : ''}
             </div>
             <div class="mod-actions">
-              ${p.estado !== 'aprobado'  ? `<button class="btn-aprobar"  onclick="aprobarProducto('${p.id}')">✓ Aprobar</button>` : ''}
-              ${p.estado !== 'rechazado' ? `<button class="btn-rechazar" onclick="abrirRechazo('${p.id}')">✗ Rechazar</button>` : ''}
-              <button class="btn-borrar" style="font-size:12px;padding:6px 10px" onclick="borrarProductoVendedor('${p.id}')">Borrar</button>
+              ${p.estado !== 'aprobado'  ? `<button class="btn-aprobar"  onclick="aprobarProducto('${esc(p.id)}')">✓ Aprobar</button>` : ''}
+              ${p.estado !== 'rechazado' ? `<button class="btn-rechazar" onclick="abrirRechazo('${esc(p.id)}')">✗ Rechazar</button>` : ''}
+              <button class="btn-borrar" style="font-size:12px;padding:6px 10px" onclick="borrarProductoVendedor('${esc(p.id)}')">Borrar</button>
             </div>
           </div>`;
       }).join('');
     }
 
-    window.filtrarMod = function(estado, btn) {
+    window.filtrarMod = function (estado, btn) {
       document.querySelectorAll('.tab-btn-mod').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderMod(estado);
     };
 
-    window.aprobarProducto = async function(id) {
+    window.aprobarProducto = async function (id) {
       await updateDoc(doc(db, "productos_vendedores", id), { estado: 'aprobado', motivoRechazo: '' });
-      const activeTab = document.querySelector('.tab-btn-mod.active')?.textContent.toLowerCase().trim() || 'pendiente';
-      cargarProductosVendedores(activeTab);
+      await cargarProductosVendedores(filtroActual());
     };
 
-    window.abrirRechazo = function(id) {
+    window.abrirRechazo = function (id) {
       productoParaRechazar = id;
       document.getElementById('modalRechazo').style.display = 'flex';
     };
 
-    window.cerrarModalRechazo = function() {
+    window.cerrarModalRechazo = function () {
       document.getElementById('modalRechazo').style.display = 'none';
       productoParaRechazar = null;
       document.getElementById('motivoSelect').value = '';
@@ -933,7 +904,7 @@
       document.getElementById('motivoCustom').style.display = 'none';
     };
 
-    document.getElementById('motivoSelect').addEventListener('change', function() {
+    document.getElementById('motivoSelect').addEventListener('change', function () {
       document.getElementById('motivoCustom').style.display = this.value === 'otro' ? 'block' : 'none';
     });
 
@@ -947,14 +918,13 @@
         estado: 'rechazado', motivoRechazo: motivo
       });
       window.cerrarModalRechazo();
-      cargarProductosVendedores('pendiente');
-      document.querySelectorAll('.tab-btn-mod').forEach((b, i) => b.classList.toggle('active', i === 0));
+      await cargarProductosVendedores(filtroActual());
     });
 
-    window.borrarProductoVendedor = async function(id) {
+    window.borrarProductoVendedor = async function (id) {
       if (!confirm('¿Borrás definitivamente este producto?')) return;
       await deleteDoc(doc(db, "productos_vendedores", id));
-      cargarProductosVendedores('pendiente');
+      await cargarProductosVendedores(filtroActual());
     };
 
     // ── HELPERS ──
@@ -963,10 +933,6 @@
       el.className   = `form-msg ${tipo}`;
       el.style.display = 'block';
       setTimeout(() => { el.style.display = 'none'; }, 4000);
-    }
-
-    function mostrarError(id, texto) {
-      document.getElementById(id).textContent = texto;
     }
   </script>
 
